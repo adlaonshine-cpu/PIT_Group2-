@@ -1,17 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adlaon, Sunshine | Group 2 - BSIT 1A</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1> My Student Profile</h1>
-    <img src="shine.jpg" alt="My profile" width="200">
-    <h2> Sunshine G. Adlaon</h2>
-    <p> 19 years old</p>
-    <p>P-2 Villaflor, Oroquieta City Misamis Occidental</p>
-    <P>My Assigned Problem: A farmer records the harvest quantities from 10 plots. Create a program that analyzes the quantities and counts how many plots produced 100 kilograms or above.</P>
+<div class="page">
+  <nav class="nav">
+    <a class="brand" href="index.html">GROUP <span>02</span> · BSIT 1A</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="it111.html">IT111</a>
+      <a href="it112.html">IT112</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="eyebrow">Individual Programming Output</div>
+
+    <img src="images/shine.jpg"
+         alt="Adlaon Profile Picture"
+         class="profile-picture">
+
+    <h1>Adlaon, Sunshine</h1>
+
+    <p class="lead">IT112 · Computer Programming 1 · Group 2</p>
+
+    <span class="tag">BSIT 1A</span>
+
+    <div class="profile-info">
+        <p><strong>Student ID:</strong> YOUR STUDENT ID</p>
+        <p><strong>Age:</strong> 19 years old</p>
+    </div>
+</section>
+<section class="section">
+  <article class="card">
+    <div class="eyebrow">01 · Problem</div><h2>Assigned Situation Problem</h2>
+    <div class="problem">A farmer records the harvest quantities from 10 plots. Create a program that analyzes the quantities and counts how many plots produced 100 kilograms or above.</div>
+  </article>
+  <article class="card section">
+    <div class="eyebrow">02 · Source Code</div><h2>C Programming Solution</h2>
+    <p class="small">The source code is also provided as a separate .c file in this repository.</p>
+    <pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int harvest[10];
+    int i, total = 0, count = 0;
+    int highest, lowest;
+    float average;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter harvest of plot %d: ", i + 1);
+        scanf("%d", &amp;harvest[i]);
+
+        total += harvest[i];
+
+        if (i == 0) {
+            highest = harvest[i];
+            lowest = harvest[i];
+        }
+
+        if (harvest[i] &gt; highest)
+            highest = harvest[i];
+
+        if (harvest[i] &lt; lowest)
+            lowest = harvest[i];
+
+        if (harvest[i] &gt;= 100)
+            count++;
+    }
+
+    average = total / 10.0;
+
+    printf("\\nInput Values: ");
+    for (i = 0; i &lt; 10; i++)
+        printf("%d ", harvest[i]);
+
+    printf("\\nTotal Harvest: %d", total);
+    printf("\\nAverage: %.2f", average);
+    printf("\\nHighest: %d", highest);
+    printf("\\nLowest: %d", lowest);
+    printf("\\nPlots with 100 kg or above: %d", count);
+
+    return 0;
+}</pre>
+    <a class="button" href="adlaon.c" download>Download adlaon.c</a>
+  </article>
+  <article class="card section">
+    <div class="eyebrow">03 · Sample Result</div><h2>Sample Program Output</h2>
+    <pre class="output">HARVEST ANALYSIS
+
+Input Values:
+100 120 90 150 80 110 95 130 105 70
+
+Total Harvest: 1050
+Average: 105.00
+Highest: 150
+Lowest: 70
+Plots with 100 kg or above: 6</pre>
+    <p class="small">This is the sample output supplied with the group's current code. Replace/add a screenshot of the actual program run below.</p>
+    <img src="images/adlaonss.png" alt="Screenshot of program output" class="screenshot">  
+
+    <p class="small">Screenshot of source code: save as images/adlaon-source.png</p>
     
+  </article>
+  <div class="actions"><a class="button" href="it112.html">← Back to Members</a><a class="button primary" href="index.html">Home</a></div>
+</section>
+  <footer>Group 2 · BSIT 1A · USTP Oroquieta Campus</footer>
+</div>
 </body>
 </html>
