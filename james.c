@@ -1,4 +1,5 @@
 #include <stdio.h>
+
 int main() {
     int books[10];
     int total = 0;
@@ -18,6 +19,7 @@ int main() {
         if (books[i] >= 5) {
             count++;
         }
+    
     }
     highest = books[0];
     lowest = books[0];
@@ -26,10 +28,12 @@ int main() {
         if (books[i] > highest) {
             highest = books[i];
         }
+
         if (books[i] < lowest) {
             lowest = books[i];
         }
     }
+
     average = total / 10.0;
 
     printf("\n--- RESULTS ---\n");
