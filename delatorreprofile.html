@@ -3,21 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROFILE</title>
+
+    <title>James Y. Dela Torre - IT112 Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #dceeff;
+            margin: 0;
+            padding: 25px;
+            color: #26364a;
+        }
+
+        header {
+            background: linear-gradient(135deg, #071b49, #174a85);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d6e8ff;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            display: inline-block;
+            background-color: #123d70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #2875bb;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin: 22px auto;
+            max-width: 950px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #123d70;
+            border-bottom: 2px solid #dceeff;
+            padding-bottom: 12px;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .profile img {
+            width: 165px;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #c4ddf7;
+            margin: 15px auto;
+        }
+
+        .profile-info {
+            background-color: #f1f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 15px auto 0;
+            text-align: left;
+        }
+
+        .profile-info p {
+            margin: 10px;
+        }
+
+        .problem {
+            background-color: #f1f7ff;
+            border-left: 5px solid #174a85;
+            padding: 18px;
+            line-height: 1.7;
+            border-radius: 8px;
+        }
+
+        pre {
+            background-color: #101c30;
+            color: #e5f0ff;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .output-image {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 3px solid #dceeff;
+            border-radius: 10px;
+        }
+
+        .note {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background-color: #123d70;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            margin: 5px;
+        }
+
+        .back-link:hover {
+            background-color: #2875bb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #52677e;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            section {
+                padding: 18px;
+            }
+
+            pre {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>
-        <h1>Profile</h1> 
-    </h1> 
 
-    <h2>I'm James Y. Dela Torre</h2> 
-    <ul>
+<header>
+    <h1>James Y. Dela Torre</h1>
+    <p>IT112 - Computer Programming 1 | Group 2</p>
+</header>
 
-     <li>James Y. Dela Torre</li>
-     <li>18</li>
-     <li>October 1,2008</li>
-     <li>Bitibut Sapang Dalaga</li>
-     </ul>
-    <img src="DELA TORRE.jpg" alt="alternatetext">
+<nav>
+    <a href="index.html">Home</a>
+    <a href="it112.html">IT112 Members</a>
+</nav>
+
+<section class="profile">
+
+    <h2>Student Profile</h2>
+
+    <img src="DELA TORRE.jpg" alt="James Y. Dela Torre Profile Picture">
+
+    <div class="profile-info">
+        <p><strong>Full Name:</strong> James Y. Dela Torre</p>
+        <p><strong>Student ID:</strong> 2026306655</p>
+        <p><strong>Section:</strong> BSIT 1A</p>
+        <p><strong>Age:</strong> Enter age here</p>
+        <p><strong>School:</strong> USTP Oroquieta Campus</p>
+    </div>
+
+</section>
+
+<section>
+
+    <h2>01 | Assigned Situation Problem</h2>
+
+    <div class="problem">
+        A librarian records the number of books borrowed by
+        10 students. Create a program that analyzes the numbers
+        and counts how many students borrowed 5 books or more.
+    </div>
+
+</section>
+
+<section>
+
+    <h2>02 | C Source Code</h2>
+
+    <p class="note">
+        The following C program analyzes the books borrowed
+        by ten students and identifies how many borrowed
+        at least five books.
+    </p>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int books[10];
+    int total = 0;
+    int highest, lowest;
+    int count = 0;
+    float average;
+
+    printf("LIBRARY BOOK BORROWING ANALYSIS\n\n");
+
+    // Input and count students
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Enter books borrowed by student %d: ", i + 1);
+        scanf("%d", &amp;books[i]);
+
+        total += books[i];
+
+        if (books[i] &gt;= 5) {
+            count++;
+        }
+    }
+
+    // Find highest and lowest values
+    highest = books[0];
+    lowest = books[0];
+
+    for (int i = 1; i &lt; 10; i++) {
+        if (books[i] &gt; highest) {
+            highest = books[i];
+        }
+
+        if (books[i] &lt; lowest) {
+            lowest = books[i];
+        }
+    }
+
+    average = total / 10.0;
+
+    // Display results
+    printf("\n--- RESULTS ---\n");
+    printf("Books borrowed by 10 students:\n");
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Student %d: %d books\n", i + 1, books[i]);
+    }
+
+    printf("\nTotal books borrowed: %d\n", total);
+    printf("Average: %.2f\n", average);
+    printf("Highest: %d\n", highest);
+    printf("Lowest: %d\n", lowest);
+    printf("Students who borrowed 5 books or more: %d\n", count);
+
+    return 0;
+}</code></pre>
+
+</section>
+
+<section>
+
+    <h2>03 | Program Output</h2>
+
+    <p class="note">
+        Actual screenshot of the executed C program:
+    </p>
+
+    <img src="answer.png"
+         alt="James Dela Torre's actual program output"
+         class="output-image">
+
+</section>
+
+<section style="text-align:center;">
+
+    <h2>Back to Group Website</h2>
+
+    <a href="it112.html" class="back-link">
+        Back to IT112 Members
+    </a>
+
+    <a href="index.html" class="back-link">
+        Group Homepage
+    </a>
+
+</section>
+
+<footer>
+    <p>IT112 - Computer Programming 1</p>
+    <p>Group 2 | BSIT 1A | USTP Oroquieta Campus</p>
+</footer>
+
 </body>
 </html>
