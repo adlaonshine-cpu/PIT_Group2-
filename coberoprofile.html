@@ -1,72 +1,212 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Profile Website</title>
-    <link rel="stylesheet" href="coberostyle.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Gian P. Cobero - Profile</title>
+
+    <style>
+        body {
+            background-color: skyblue;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .nav {
+            background-color: darkblue;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .brand span {
+            color: skyblue;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: skyblue;
+        }
+
+        header {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        section {
+            background-color: white;
+            max-width: 800px;
+            width: calc(100% - 40px);
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        section h2 {
+            color: #8e24aa;
+        }
+
+        .profile-img {
+            width: 380px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .output-img {
+            width: 100%;
+            max-width: 850px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        section button {
+            width: 120px;
+            height: 60px;
+            background-color: darkblue;
+            border: none;
+            border-radius: 10px;
+        }
+
+        section button a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section button:hover {
+            background-color: #8e24aa;
+        }
+
+        footer {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            section {
+                padding: 15px;
+                border-radius: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <div class="page">
-  <nav class="nav">
-    <a class="brand" href="index.html">GROUP <span>02</span> · BSIT 1A</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="it111.html">IT111</a>
-      <a href="it112.html">IT112</a>
-    </div>
-  </nav>
+
+    <nav class="nav">
+        <a class="brand" href="index.html">
+            GROUP <span>02</span> · BSIT 1A
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="it111.html">IT111</a>
+            <a href="it112.html">IT112</a>
+        </div>
+    </nav>
+
     <header>
         <h1>My Profile Website</h1>
         <p>IT112 - Computer Programming 1</p>
     </header>
-<center>
 
-    <section>
+    <main>
 
-        <h2>Student Profile</h2>
+        <section>
+            <h2>Student Profile</h2>
 
-        <img src="cobero.jpg" alt="My Profile Picture">
+            <img class="profile-img"
+                 src="cobero.jpg"
+                 alt="My Profile Picture">
 
-        <p><b>Name:</b> Mark Gian P. Cobero</p>
-        <p><b>Student ID:</b> 2026306684</p>
-        <p><b>Section:</b> BSIT-1A</p>
-    </section>
+            <p><b>Name:</b> Mark Gian P. Cobero</p>
+            <p><b>Student ID:</b> 2026306684</p>
+            <p><b>Section:</b> BSIT-1A</p>
+        </section>
 
-    <section>
-        <h2>Assigned Situation Problem</h2>
+        <section>
+            <h2>Assigned Situation Problem</h2>
 
-        <p>
-            A school canteen records its income for
-            10 days. Create a program that analyzes
-            the income and counts how many days
-            earned PHP 2,000 or above.
-        </p>
-    </section>
+            <p>
+                A school canteen records its income for
+                10 days. Create a program that analyzes
+                the income and counts how many days
+                earned PHP 2,000 or above.
+            </p>
+        </section>
 
-    <section>
-        <h2>C Source Code</h2>
+        <section>
+            <h2>C Source Code</h2>
 
-        <p>My School Canteen Income Analysis Program</p>
-        <p>My Source Code:</p>
-        <button>
-            <a href="cobero.c">Source Code </a>
-        </button>
+            <p>My School Canteen Income Analysis Program</p>
+            <p>My Source Code:</p>
 
-    </section>
+            <button>
+                <a href="cobero.c">Source Code</a>
+            </button>
+        </section>
 
-    <section>
-        <h2>Program Output</h2>
+        <section>
+            <h2>Program Output</h2>
 
-        <p>Actual screenshot of my program output:</p>
-    
-           <h2> <img src="cobero.ss.c.jpg" alt="C Program Output">
-           </h2>
+            <p>Actual screenshot of my program output:</p>
 
-    </section>
-</center>
-    
+            <img class="output-img"
+                 src="cobero.ss.c.jpg"
+                 alt="C Program Output Screenshot">
+        </section>
+
+    </main>
+
     <footer>
         <p>IT112 - BSIT-1A | 2026</p>
     </footer>
+
+</div>
 
 </body>
 </html>
