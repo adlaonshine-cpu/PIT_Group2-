@@ -1,48 +1,399 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adlaon, Sunshine | Group 2 - BSIT 1A</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adlaon, Sunshine | Group 2 - BSIT 1A</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #654b57;
+    --muted: #9b7e8b;
+    --pink: #e8a6bd;
+    --pink-dark: #bd718e;
+    --pink-pale: #fff0f5;
+    --lavender: #fce7ef;
+    --line: #f2dce5;
+    --white: #fffdfd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 18px 40px;
+    font-family: 'Nunito', Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, #ffe4ed 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #f9dbe8 0%, transparent 40%),
+        linear-gradient(135deg, #fff4f7 0%, #fce8ef 55%, #fff0f5 100%);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page {
+    width: min(1050px, 100%);
+    margin: 0 auto;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 26px;
+    padding: 12px 18px;
+    background: rgba(255, 253, 253, .88);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(189, 113, 142, .08);
+}
+
+.brand {
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.brand span {
+    color: var(--pink-dark);
+}
+
+.nav-links {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.nav-links a,
+.button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 11px;
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+    font-weight: 800;
+    border: 1px solid #f2d3e0;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.button:hover {
+    background: #f8dce8;
+    transform: translateY(-2px);
+}
+
+.button.primary {
+    background: var(--pink);
+    color: white;
+    border-color: var(--pink);
+}
+
+.button.primary:hover {
+    background: var(--pink-dark);
+}
+
+/* Profile Hero */
+.hero {
+    text-align: center;
+    padding: 54px 25px;
+    background: rgba(255, 253, 253, .95);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(189, 113, 142, .12);
+}
+
+.eyebrow {
+    color: var(--pink-dark);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    margin: 12px 0;
+    color: #a75f7c;
+}
+
+h2 {
+    color: var(--pink-dark);
+    margin-top: 0;
+}
+
+h3 {
+    margin: 8px 0;
+}
+
+.lead {
+    max-width: 650px;
+    margin: 0 auto 22px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Sections and Cards */
+.section {
+    margin: 32px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: rgba(255, 253, 253, .96);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 10px 28px rgba(189, 113, 142, .09);
+}
+
+.card:hover {
+    box-shadow: 0 14px 32px rgba(189, 113, 142, .14);
+}
+
+.course-card {
+    text-align: left;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.course-icon,
+.avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.course-card p,
+.member-card p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.course-card .button {
+    margin-top: auto;
+}
+
+.member-card {
+    text-align: center;
+}
+
+.avatar {
+    margin: 0 auto 12px;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: var(--lavender);
+}
+
+.tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+    background: var(--pink-pale);
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+}
+
+/* Assigned Problem */
+.problem {
+    background: #fff5f8;
+    border-left: 4px solid var(--pink);
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+/* Code */
+pre {
+    background: #fff4f7;
+    color: #654b57;
+    padding: 18px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    white-space: pre;
+    font: .86rem/1.65 Consolas, Monaco, monospace;
+}
+
+.output {
+    background: #fff8fa;
+}
+
+/* Screenshot */
+.screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 12px 0 18px;
+    box-shadow: 0 6px 18px rgba(189, 113, 142, .08);
+}
+
+.placeholder {
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed #e5a9c0;
+    border-radius: 13px;
+    color: var(--muted);
+    background: #fff8fa;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px 5px;
+    font-size: .9rem;
+}
+
+.small {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+/* Profile Picture */
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #f4cada;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 8px 25px rgba(189, 113, 142, .18);
+}
+
+/* Profile Information */
+.profile-info {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #876675;
+}
+
+/* Responsive Layout */
+@media(max-width: 650px) {
+    body {
+        padding: 14px 10px 28px;
+    }
+
+    .nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 38px 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
 </head>
+
 <body>
 <div class="page">
-  <nav class="nav">
-    <a class="brand" href="index.html">GROUP <span>02</span> · BSIT 1A</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="it111.html">IT111</a>
-      <a href="it112.html">IT112</a>
-    </div>
-  </nav>
-  <section class="hero">
-    <div class="eyebrow">Individual Programming Output</div>
 
-    <img src="images/shine.jpg"
-         alt="Adlaon Profile Picture"
-         class="profile-picture">
+    <nav class="nav">
+        <a class="brand" href="index.html">
+            GROUP <span>02</span> · BSIT 1A
+        </a>
 
-    <h1>Adlaon, Sunshine</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="it111.html">IT111</a>
+            <a href="it112.html">IT112</a>
+        </div>
+    </nav>
 
-    <p class="lead">IT112 · Computer Programming 1 · Group 2</p>
+    <section class="hero">
+        <div class="eyebrow">Individual Programming Output</div>
 
-    <span class="tag">BSIT 1A</span>
+        <img src="images/shine.jpg"
+             alt="Adlaon Profile Picture"
+             class="profile-picture">
 
-    <div class="profile-info">
-        <p><strong>Student ID:</strong> 2026306627</p>
-        <p><strong>Age:</strong> 19 years old</p>
-    </div>
-</section>
-<section class="section">
-  <article class="card">
-    <div class="eyebrow">01 · Problem</div><h2>Assigned Situation Problem</h2>
-    <div class="problem">A farmer records the harvest quantities from 10 plots. Create a program that analyzes the quantities and counts how many plots produced 100 kilograms or above.</div>
-  </article>
-  <article class="card section">
-    <div class="eyebrow">02 · Source Code</div><h2>C Programming Solution</h2>
-    <p class="small">The source code is also provided as a separate .c file in this repository.</p>
-    <pre>#include &lt;stdio.h&gt;
+        <h1>Adlaon, Sunshine</h1>
+
+        <p class="lead">
+            IT112 · Computer Programming 1 · Group 2
+        </p>
+
+        <span class="tag">BSIT 1A</span>
+
+        <div class="profile-info">
+            <p><strong>Student ID:</strong> 2026306627</p>
+            <p><strong>Age:</strong> 19 years old</p>
+        </div>
+    </section>
+
+    <section class="section">
+
+        <article class="card">
+            <div class="eyebrow">01 · Problem</div>
+            <h2>Assigned Situation Problem</h2>
+
+            <div class="problem">
+                A farmer records the harvest quantities from 10 plots.
+                Create a program that analyzes the quantities and counts
+                how many plots produced 100 kilograms or above.
+            </div>
+        </article>
+
+        <article class="card section">
+            <div class="eyebrow">02 · Source Code</div>
+            <h2>C Programming Solution</h2>
+
+            <p class="small">
+                The source code is also provided as a separate .c file
+                in this repository.
+            </p>
+
+            <pre>#include &lt;stdio.h&gt;
 
 int main() {
     int harvest[10];
@@ -85,11 +436,17 @@ int main() {
 
     return 0;
 }</pre>
-    <a class="button" href="adlaon.c" download>Download adlaon.c</a>
-  </article>
-  <article class="card section">
-    <div class="eyebrow">03 · Sample Result</div><h2>Sample Program Output</h2>
-    <pre class="output">HARVEST ANALYSIS
+
+            <a class="button" href="adlaon.c" download>
+                Download adlaon.c
+            </a>
+        </article>
+
+        <article class="card section">
+            <div class="eyebrow">03 · Sample Result</div>
+            <h2>Sample Program Output</h2>
+
+            <pre class="output">HARVEST ANALYSIS
 
 Input Values:
 5 10 5 5 10 3 6 10 5 2
@@ -99,14 +456,29 @@ Average: 6.10 kg
 Highest: 10 kg
 Lowest: 2 kg
 Plots with 100 kg or above: 0</pre>
-    <p class="small">This is the sample output supplied with the group's current code. Replace/add a screenshot of the actual program run below.</p>
-    <img src="images/adlaon.ss.code.png" alt="Screenshot of program output" class="screenshot">  
 
-    
-  </article>
-  <div class="actions"><a class="button" href="it112.html">← Back to Members</a><a class="button primary" href="index.html">Home</a></div>
-</section>
-  <footer>Group 2 · BSIT 1A · USTP Oroquieta Campus</footer>
+            <p class="small">
+                This is the sample output supplied with the group's
+                current code. Replace/add a screenshot of the actual
+                program run below.
+            </p>
+
+            <img src="images/adlaon.ss.code.png"
+                 alt="Screenshot of program output"
+                 class="screenshot">
+        </article>
+
+        <div class="actions">
+            <a class="button" href="it112.html">← Back to Members</a>
+            <a class="button primary" href="index.html">Home</a>
+        </div>
+
+    </section>
+
+    <footer>
+        Group 2 · BSIT 1A · USTP Oroquieta Campus
+    </footer>
+
 </div>
 </body>
 </html>
