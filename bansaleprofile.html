@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Merry Joy A. Bansale | IT112 Programming Project</title>
 
     <style>
@@ -33,8 +32,6 @@
             color: var(--dark);
             line-height: 1.7;
         }
-
-        /* TOP NAVIGATION */
 
         nav {
             position: sticky;
@@ -70,14 +67,9 @@
             color: var(--gold);
         }
 
-        /* HERO */
-
         .hero {
             padding: 75px 8% 65px;
-            background:
-                linear-gradient(120deg,
-                    var(--white) 50%,
-                    var(--peach-light));
+            background: linear-gradient(120deg, var(--white) 50%, var(--peach-light));
             position: relative;
             overflow: hidden;
             border-bottom: 1px solid var(--border);
@@ -130,8 +122,6 @@
             margin-top: 28px;
         }
 
-        /* PAGE LAYOUT */
-
         .container {
             max-width: 1150px;
             margin: auto;
@@ -172,8 +162,6 @@
             padding: 35px;
             box-shadow: 0 12px 30px rgba(100, 70, 45, 0.05);
         }
-
-        /* PROFILE */
 
         .profile-card {
             display: flex;
@@ -260,8 +248,6 @@
             color: var(--dark);
         }
 
-        /* ASSIGNED PROBLEM */
-
         .problem-card {
             background: var(--peach-light);
             border: 1px solid var(--border);
@@ -296,8 +282,6 @@
             color: var(--gold);
             font-weight: 800;
         }
-
-        /* C SOURCE CODE */
 
         .code-card {
             background: var(--white);
@@ -344,8 +328,6 @@
             font: 13px/1.8 Consolas, "Courier New", monospace;
         }
 
-        /* PROGRAM OUTPUT SCREENSHOT */
-
         .output-caption {
             color: var(--muted);
             margin-bottom: 22px;
@@ -382,8 +364,6 @@
             margin-bottom: 10px;
         }
 
-        /* FOOTER */
-
         footer {
             background: var(--white);
             border-top: 1px solid var(--border);
@@ -399,8 +379,6 @@
             font-weight: 700;
         }
 
-        /* RESPONSIVE DESIGN */
-
         @media (max-width: 800px) {
             nav {
                 justify-content: center;
@@ -413,10 +391,6 @@
             nav a {
                 display: inline-block;
                 margin: 5px 8px;
-            }
-
-            .profile-card {
-                grid-template-columns: 1fr;
             }
 
             .profile-info {
@@ -520,8 +494,9 @@
 
                 <div class="photo-frame">
                     <div class="photo">
-                        <img src="images/merry.jpg" alt="Merry Joy A. Bansale profile photo"
-                            onerror="this.remove(); this.parentElement.innerHTML='ADD YOUR PHOTO';">
+                        <img src="images/bansale.jpg"
+                             alt="Merry Joy A. Bansale profile photo"
+                             onerror="this.remove(); this.parentElement.innerHTML='ADD YOUR PHOTO';">
                     </div>
                 </div>
 
@@ -561,13 +536,8 @@
                         </div>
 
                         <div class="detail">
-                            <small>Date of Birth</small>
-                            <strong>________________</strong>
-                        </div>
-
-                        <div class="detail">
                             <small>Student ID</small>
-                            <strong>________________</strong>
+                            <strong>2026306698</strong>
                         </div>
 
                     </div>
@@ -622,11 +592,11 @@
             <div class="code-card">
 
                 <div class="code-header">
-                    <strong>swimming_lap_analyzer.c</strong>
-                    <button onclick="copyCode()" type="button">Copy Code</button>
+                    <strong>Swimming Coach Lap Time Analyzer</strong>
+                    <button onclick="copyCode()">Copy Code</button>
                 </div>
 
-                <pre><code id="c-code">#include &lt;stdio.h&gt;
+                <pre id="c-code">#include &lt;stdio.h&gt;
 
 int main() {
     float lapTime[10];
@@ -641,32 +611,25 @@ int main() {
     printf("   SWIMMING COACH LAP TIME ANALYZER\n");
     printf("====================================\n\n");
 
-    // Input lap times of 10 swimmers
     for (i = 0; i &lt; 10; i++) {
         printf("Enter lap time of swimmer %d: ", i + 1);
         scanf("%f", &amp;lapTime[i]);
 
         total = total + lapTime[i];
 
-        // Determine highest and lowest values
         if (i == 0) {
             highest = lapTime[i];
             lowest = lapTime[i];
         } else {
             if (lapTime[i] &gt; highest) {
                 highest = lapTime[i];
-            } else {
-                highest = highest;
             }
 
             if (lapTime[i] &lt; lowest) {
                 lowest = lapTime[i];
-            } else {
-                lowest = lowest;
             }
         }
 
-        // Count swimmers who finished in 60 seconds or less
         if (lapTime[i] &lt;= target) {
             count++;
         } else {
@@ -674,10 +637,8 @@ int main() {
         }
     }
 
-    // Compute average lap time
     average = total / 10;
 
-    // Display all lap times
     printf("\n========== LAP TIME RESULTS ==========\n");
 
     for (i = 0; i &lt; 10; i++) {
@@ -685,7 +646,6 @@ int main() {
                i + 1, lapTime[i]);
     }
 
-    // Display computed results
     printf("\nTotal Lap Time: %.2f seconds\n", total);
     printf("Average Lap Time: %.2f seconds\n", average);
     printf("Highest Lap Time: %.2f seconds\n", highest);
@@ -697,7 +657,7 @@ int main() {
     printf("======================================\n");
 
     return 0;
-}</code></pre>
+}</pre>
 
             </div>
         </section>
@@ -721,8 +681,9 @@ int main() {
 
                 <div class="screenshot-container">
 
-                    <img src="images/merry.png" alt="Actual screenshot of the swimming lap time analyzer output"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <img src="images/bansale.ss.c.png"
+                         alt="Actual screenshot of the swimming lap time analyzer output"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
                     <div class="placeholder-text" style="display:none;">
                         <strong>PROGRAM EXECUTION SCREENSHOT</strong>
