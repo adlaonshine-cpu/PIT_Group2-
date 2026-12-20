@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merry Joy A. Bansale | IT112 Programming Project</title>
+
+    <style>
+        :root {
+            --white: #fffdf9;
+            --ivory: #f8f3eb;
+            --peach: #f4d5c5;
+            --peach-light: #fbe9df;
+            --gold: #b88b45;
+            --gold-light: #dfbd82;
+            --dark: #45372f;
+            --muted: #88776c;
+            --border: #ead8c8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* TOP NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 253, 249, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h3 {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 8% 65px;
+            background:
+                linear-gradient(120deg,
+                    var(--white) 50%,
+                    var(--peach-light));
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid var(--gold-light);
+            border-radius: 50%;
+            right: -80px;
+            top: -100px;
+            box-shadow:
+                0 0 0 30px rgba(184, 139, 69, 0.04),
+                0 0 0 60px rgba(184, 139, 69, 0.03);
+        }
+
+        .hero small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 7vw, 72px);
+            line-height: 1.1;
+            margin: 20px 0;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .hero-line {
+            width: 75px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 28px;
+        }
+
+        /* PAGE LAYOUT */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .section {
+            margin-bottom: 65px;
+            scroll-margin-top: 95px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .section-number {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 12px 30px rgba(100, 70, 45, 0.05);
+        }
+
+        /* PROFILE */
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 25px;
+        }
+
+        .photo-frame {
+            background: var(--peach-light);
+            border: 1px solid var(--gold-light);
+            padding: 12px;
+            border-radius: 160px 160px 20px 20px;
+            width: 260px;
+            margin: 0 auto;
+        }
+
+        .photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 150px 150px 12px 12px;
+            background: var(--peach);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--gold);
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            width: 100%;
+            text-align: center;
+        }
+
+        .profile-name {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--gold);
+            font-size: 32px;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .profile-subtitle {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            text-align: left;
+        }
+
+        .detail {
+            background: var(--ivory);
+            border-left: 3px solid var(--gold-light);
+            padding: 14px 17px;
+            border-radius: 5px 12px 12px 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail small {
+            display: block;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .detail strong {
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        /* ASSIGNED PROBLEM */
+
+        .problem-card {
+            background: var(--peach-light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .problem-label {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .problem-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        .problem-note {
+            background: var(--white);
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            color: var(--muted);
+        }
+
+        .target {
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        /* C SOURCE CODE */
+
+        .code-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            padding: 18px 25px;
+            background: var(--peach-light);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .code-header strong {
+            color: var(--dark);
+        }
+
+        button {
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #987034;
+            transform: translateY(-2px);
+        }
+
+        pre {
+            background: #fffaf5;
+            color: #554239;
+            padding: 25px;
+            overflow-x: auto;
+            font: 13px/1.8 Consolas, "Courier New", monospace;
+        }
+
+        /* PROGRAM OUTPUT SCREENSHOT */
+
+        .output-caption {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .screenshot-container {
+            min-height: 300px;
+            padding: 25px;
+            background: var(--peach-light);
+            border: 2px dashed var(--gold-light);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--gold);
+            overflow: hidden;
+        }
+
+        .screenshot-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .placeholder-text {
+            padding: 30px;
+        }
+
+        .placeholder-text strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+            nav {
+                justify-content: center;
+            }
+
+            nav div {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-info {
+                text-align: center;
+            }
+
+            .photo-frame {
+                width: 230px;
+            }
+
+            .details {
+                text-align: left;
+            }
+
+            .hero {
+                padding: 55px 7%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 15px;
+            }
+
+            .card,
+            .problem-card {
+                padding: 22px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .section-number {
+                font-size: 10px;
+            }
+
+            .problem-text {
+                font-size: 19px;
+            }
+
+            pre {
+                font-size: 12px;
+                padding: 18px;
+            }
+
+            .code-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <h3>MERRY JOY</h3>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="it112.html">IT112 Members</a>
+            <a href="#profile">Profile</a>
+            <a href="#problem">Problem</a>
+            <a href="#source">C Source Code</a>
+            <a href="#output">Program Output</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <header class="hero">
+        <small>IT 112 · COMPUTER PROGRAMMING 1</small>
+
+        <h1>Student Profile<br>
+            <span>Swimming Lap Time Analyzer</span>
+        </h1>
+
+        <p>Individual Programming Project · First Year BSIT</p>
+
+        <div class="hero-line"></div>
+    </header>
+
+    <main class="container">
+
+        <!-- STUDENT PROFILE -->
+
+        <section class="section" id="profile">
+
+            <div class="section-heading">
+                <h2>Student Profile</h2>
+                <span class="section-number">01 / ABOUT ME</span>
+            </div>
+
+            <div class="card profile-card">
+
+                <div class="photo-frame">
+                    <div class="photo">
+                        <img src="images/merry.jpg" alt="Merry Joy A. Bansale profile photo"
+                            onerror="this.remove(); this.parentElement.innerHTML='ADD YOUR PHOTO';">
+                    </div>
+                </div>
+
+                <div class="profile-info">
+
+                    <h2 class="profile-name">Merry Joy A. Bansale</h2>
+
+                    <p class="profile-subtitle">
+                        Bachelor of Science in Information Technology
+                    </p>
+
+                    <div class="details">
+
+                        <div class="detail">
+                            <small>Age</small>
+                            <strong>18 Years Old</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Course</small>
+                            <strong>BSIT</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Section</small>
+                            <strong>BSIT-1A</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Subject</small>
+                            <strong>IT 112 – Computer Programming 1</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Address</small>
+                            <strong>P-2 Binuangan, Oroquieta City</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Date of Birth</small>
+                            <strong>________________</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Student ID</small>
+                            <strong>________________</strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASSIGNED PROBLEM -->
+
+        <section class="section" id="problem">
+
+            <div class="section-heading">
+                <h2>Assigned Problem</h2>
+                <span class="section-number">02 / TASK</span>
+            </div>
+
+            <div class="problem-card">
+
+                <div class="problem-label">
+                    SWIMMING COACH · LAP TIME RECORD
+                </div>
+
+                <p class="problem-text">
+                    A swimming coach records the lap times of 10 swimmers.
+                    Create a C program that stores their lap times in a
+                    one-dimensional array, computes the total and average
+                    lap time, determines the highest and lowest lap times,
+                    and counts how many swimmers completed a lap in
+                    <span class="target">60 seconds or less.</span>
+                </p>
+
+                <div class="problem-note">
+                    The program accepts 10 numerical values using a loop
+                    and displays all lap times, total, average, highest,
+                    lowest, and the number of swimmers who met the target.
+                    It uses basic C programming concepts, including arrays,
+                    loops, arithmetic operations, and if-else statements.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- C SOURCE CODE -->
+
+        <section class="section" id="source">
+
+            <div class="section-heading">
+                <h2>C Source Code</h2>
+                <span class="section-number">03 / PROGRAM</span>
+            </div>
+
+            <div class="code-card">
+
+                <div class="code-header">
+                    <strong>swimming_lap_analyzer.c</strong>
+                    <button onclick="copyCode()" type="button">Copy Code</button>
+                </div>
+
+                <pre><code id="c-code">#include &lt;stdio.h&gt;
+
+int main() {
+    float lapTime[10];
+    float total = 0;
+    float average;
+    float highest, lowest;
+    float target = 60;
+    int count = 0;
+    int i;
+
+    printf("====================================\n");
+    printf("   SWIMMING COACH LAP TIME ANALYZER\n");
+    printf("====================================\n\n");
+
+    // Input lap times of 10 swimmers
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter lap time of swimmer %d: ", i + 1);
+        scanf("%f", &amp;lapTime[i]);
+
+        total = total + lapTime[i];
+
+        // Determine highest and lowest values
+        if (i == 0) {
+            highest = lapTime[i];
+            lowest = lapTime[i];
+        } else {
+            if (lapTime[i] &gt; highest) {
+                highest = lapTime[i];
+            } else {
+                highest = highest;
+            }
+
+            if (lapTime[i] &lt; lowest) {
+                lowest = lapTime[i];
+            } else {
+                lowest = lowest;
+            }
+        }
+
+        // Count swimmers who finished in 60 seconds or less
+        if (lapTime[i] &lt;= target) {
+            count++;
+        } else {
+            count = count;
+        }
+    }
+
+    // Compute average lap time
+    average = total / 10;
+
+    // Display all lap times
+    printf("\n========== LAP TIME RESULTS ==========\n");
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Swimmer %d: %.2f seconds\n",
+               i + 1, lapTime[i]);
+    }
+
+    // Display computed results
+    printf("\nTotal Lap Time: %.2f seconds\n", total);
+    printf("Average Lap Time: %.2f seconds\n", average);
+    printf("Highest Lap Time: %.2f seconds\n", highest);
+    printf("Lowest Lap Time: %.2f seconds\n", lowest);
+
+    printf("Swimmers who completed a lap in 60 seconds or less: %d\n",
+           count);
+
+    printf("======================================\n");
+
+    return 0;
+}</code></pre>
+
+            </div>
+        </section>
+
+        <!-- PROGRAM OUTPUT SCREENSHOT -->
+
+        <section class="section" id="output">
+
+            <div class="section-heading">
+                <h2>Program Output</h2>
+                <span class="section-number">04 / EXECUTION</span>
+            </div>
+
+            <div class="card">
+
+                <p class="output-caption">
+                    This section presents the actual screenshot of the
+                    Swimming Coach Lap Time Analyzer after running the
+                    C program successfully.
+                </p>
+
+                <div class="screenshot-container">
+
+                    <img src="images/merry.png" alt="Actual screenshot of the swimming lap time analyzer output"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+
+                    <div class="placeholder-text" style="display:none;">
+                        <strong>PROGRAM EXECUTION SCREENSHOT</strong>
+                        Insert your screenshot here after running the C program.
+                        <br>
+                        Save the image as <b>merry.png</b> inside your images folder.
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        IT 112 – Computer Programming 1
+        <br>
+        Individual Programming Project · Merry Joy A. Bansale
+        <br><br>
+        <a href="it112.html">Back to IT112 Members</a>
+    </footer>
+
+    <!-- COPY CODE SCRIPT -->
+
+    <script>
+        function copyCode() {
+            const code = document.getElementById("c-code").innerText;
+
+            navigator.clipboard.writeText(code).then(() => {
+                const button = document.querySelector(".code-header button");
+
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent = "Copy Code";
+                }, 1500);
+
+            }).catch(() => {
+                alert("Please select and copy the C code manually.");
+            });
+        }
+    </script>
+
+</body>
+
+</html>
