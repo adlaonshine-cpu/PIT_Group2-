@@ -328,6 +328,40 @@
             font: 13px/1.8 Consolas, "Courier New", monospace;
         }
 
+        .source-link {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 700;
+            transition: .3s;
+            margin: 20px 25px 25px;
+        }
+
+        .source-note {
+            padding: 0 25px 25px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .source-note a {
+            color: var(--gold);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .source-note a:hover {
+            text-decoration: underline;
+        }
+
+        .source-link:hover {
+            background: #987034;
+            transform: translateY(-2px);
+        }
+
         .output-caption {
             color: var(--muted);
             margin-bottom: 22px;
@@ -494,9 +528,8 @@
 
                 <div class="photo-frame">
                     <div class="photo">
-                        <img src="images/bansale.jpg"
-                             alt="Merry Joy A. Bansale profile photo"
-                             onerror="this.remove(); this.parentElement.innerHTML='ADD YOUR PHOTO';">
+                        <img src="images/bansale.jpg" alt="Merry Joy A. Bansale profile photo"
+                            onerror="this.remove(); this.parentElement.innerHTML='ADD YOUR PHOTO';">
                     </div>
                 </div>
 
@@ -589,14 +622,7 @@
                 <span class="section-number">03 / PROGRAM</span>
             </div>
 
-            <div class="code-card">
-
-                <div class="code-header">
-                    <strong>Swimming Coach Lap Time Analyzer</strong>
-                    <button onclick="copyCode()">Copy Code</button>
-                </div>
-
-                <pre id="c-code">#include &lt;stdio.h&gt;
+            <pre id="c-code">#include &lt;stdio.h&gt;
 
 int main() {
     float lapTime[10];
@@ -659,6 +685,15 @@ int main() {
     return 0;
 }</pre>
 
+            <a class="source-link" href="bansale.c">
+                View Source Code
+            </a>
+
+            <p class="source-note">
+                The source code is also provided as a separate
+                <a href="bansale.c">.c file</a> in this repository.
+            </p>
+
             </div>
         </section>
 
@@ -681,15 +716,14 @@ int main() {
 
                 <div class="screenshot-container">
 
-                    <img src="images/bansale.ss.c.png"
-                         alt="Actual screenshot of the swimming lap time analyzer output"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <img src="images/bansale.ss.c.png" alt="Actual screenshot of the swimming lap time analyzer output"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
                     <div class="placeholder-text" style="display:none;">
                         <strong>PROGRAM EXECUTION SCREENSHOT</strong>
                         Insert your screenshot here after running the C program.
                         <br>
-                        Save the image as <b>merry.png</b> inside your images folder.
+                        Save the image as <b>bansale.ss.c.png</b> inside your images folder.
                     </div>
 
                 </div>
@@ -708,27 +742,6 @@ int main() {
         <br><br>
         <a href="it112.html">Back to IT112 Members</a>
     </footer>
-
-    <!-- COPY CODE SCRIPT -->
-
-    <script>
-        function copyCode() {
-            const code = document.getElementById("c-code").innerText;
-
-            navigator.clipboard.writeText(code).then(() => {
-                const button = document.querySelector(".code-header button");
-
-                button.textContent = "Copied!";
-
-                setTimeout(() => {
-                    button.textContent = "Copy Code";
-                }, 1500);
-
-            }).catch(() => {
-                alert("Please select and copy the C code manually.");
-            });
-        }
-    </script>
 
 </body>
 
